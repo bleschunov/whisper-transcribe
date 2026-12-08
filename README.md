@@ -19,18 +19,26 @@
 [00:00:01.9 - 00:00:02.8] Спикер 2: Всё отлично, спасибо.
 ```
 
-## Запуск
-
-Нужны `uv` и `ffmpeg` (`brew install uv ffmpeg`).
+## Установка
 
 ```bash
-uv run transcribe.py запись.m4a
-uv run transcribe.py -l en call.mp3
-uv run transcribe.py -f запись.m4a          # large-v3-turbo
-uv run transcribe.py -s запись.m4a          # с говорящими
-uv run transcribe.py -n 2 запись.m4a        # ровно 2 говорящих
-uv run transcribe.py -o ~/texts *.m4a       # несколько файлов, вывод в папку
+brew install bleschunov/tap/whisper-transcribe
 ```
+
+Поставит `uv`, `ffmpeg` и команду `wt`. При первом запуске `uv` скачает Python-зависимости (torch, whisper), дальше старт быстрый.
+
+## Запуск
+
+```bash
+wt запись.m4a
+wt -l en call.mp3
+wt -f запись.m4a          # large-v3-turbo
+wt -s запись.m4a          # с говорящими
+wt -n 2 запись.m4a        # ровно 2 говорящих
+wt -o ~/texts *.m4a       # несколько файлов, вывод в папку
+```
+
+Без установки, из клона репозитория: `uv run transcribe.py запись.m4a`.
 
 Опции:
 
@@ -46,21 +54,6 @@ uv run transcribe.py -o ~/texts *.m4a       # несколько файлов, �
 | `--list-models` | какие модели уже скачаны |
 
 Модели берутся из `~/.cache/whisper`. Если модели там нет, она скачается при первом запуске.
-
-## Короткая команда `wt`
-
-Добавь в `~/.zshrc`:
-
-```bash
-source ~/code/whisper-transcribe/transcribe.zsh
-```
-
-После этого:
-
-```bash
-wt запись.m4a
-wt -l en -n 2 call.mp3
-```
 
 ## Определение говорящих
 

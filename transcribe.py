@@ -9,9 +9,9 @@
 """Транскрибация аудио/видео через Whisper с таймкодами на каждые 3-4 слова.
 
 Примеры:
-    uv run transcribe.py interview.m4a
-    uv run transcribe.py -l en -s call.mp3            # с разметкой говорящих
-    uv run transcribe.py -m large-v3 -n 2 talk.m4a     # конкретная модель, 2 говорящих
+    wt interview.m4a
+    wt -l en -s call.mp3            # с разметкой говорящих
+    wt -m large-v3 -n 2 talk.m4a     # конкретная модель, 2 говорящих
 """
 
 from __future__ import annotations
